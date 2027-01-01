@@ -2,8 +2,7 @@
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
-Ein kurzer Leitfaden zum Schutz vor KI-gestütztem Betrug im Internet – für alle, die
-wissen möchten, was wirklich hilft. Elf Seiten, eine Sache pro Seite, kostenlos.
+Ein kurzer Leitfaden zum Schutz vor KI-gestütztem Betrug im Internet. 
 
 **Direkt lesen:** [Sicher-im-Internet-Leitfaden.pdf](Sicher-im-Internet-Leitfaden.pdf)
 
@@ -22,12 +21,12 @@ ohne Erklärung. Am Ende steht eine Quellenliste, in der im PDF die Links anklic
 | Seite | Thema |
 |-------|-------|
 | 1 | Titel und Inhalt |
-| 2 | Was sich durch KI verändert hat – und wie man KI selbst geschützt nutzt |
-| 3 | Die fünf goldenen Regeln – und womit man anfängt |
+| 2 | Was sich durch KI verändert hat und wie man KI selbst geschützt nutzt |
+| 3 | Die fünf goldenen Regeln und womit man anfängt |
 | 4 | Regel 1: Passwörter und Passwort-Manager |
 | 5 | Regel 2: Das zweite Schloss (Zwei-Faktor, Passkeys, Backup-Codes) |
 | 6 | Regel 3 und 4: Anrufe, Links und QR-Codes |
-| 7 | Regel 5: Updates, Datensicherung – und die erste Stunde zum Ankreuzen |
+| 7 | Regel 5: Updates, Datensicherung und die erste Stunde |
 | 8 | Zehn Betrugsmaschen und die passende Antwort |
 | 9 | Erste Hilfe, wenn es doch passiert ist |
 | 10 | Hilfe und Weiterlesen |
@@ -61,8 +60,7 @@ die Abstände ändern.
 
 ## Quellen
 
-Der Anhang nennt 21 Quellen. Grundlage sind überwiegend kostenlos abrufbare Materialien
-von:
+Grundlage sind überwiegend kostenlos abrufbare Materialien von:
 
 - Bundesamt für Sicherheit in der Informationstechnik (BSI)
 - Verbraucherzentralen (Bundesverband und Landesverbände)
@@ -70,27 +68,25 @@ von:
 - Europäische Bankenaufsicht (EBA)
 - Bundeskriminalamt, Bundesnetzagentur
 
-Die Links werden jeweils mit Stand und Datum genannt. Wenn eine Quelle verschwindet oder
-ein Link nicht mehr funktioniert: gern ein Issue aufmachen.
+Die Links werden jeweils mit Stand und Datum genannt. 
+Wenn eine Quelle verschwindet oder ein Link nicht mehr funktioniert: gern ein Issue aufmachen.
 
 ## Mitmachen
 
 Dieser Leitfaden soll verständlich sein. Wer an einer Stelle hängt, dem hilft es nicht,
-wenn man darauf nicht reagiert – deshalb gilt: Wenn etwas unverständlich ist, ein
+wenn man darauf nicht reagiert. Deshalb gilt: Wenn etwas unverständlich ist, ein
 Schritt zu schnell geht oder ein Hinweis fehlt, ist das ein wertvoller Hinweis.
 
-- **Issue aufmachen:** Formulierung, für die man etwas nicht versteht, oder Fehler im
-  Text.
+- **Issue aufmachen:** Formulierung, für die man etwas nicht versteht, oder Fehler im Text.
 - **Pull Request:** wenn du eine Formulierung direkt ändern möchtest. Bitte vor der
   Änderung das PDF neu bauen und prüfen, dass es weiterhin elf Seiten sind.
 - **Fehlende Masche?** Neue Betrugsmaschen kommen schnell. Vorschläge bitte mit Quelle.
 
-Änderungen bitte auf Deutsch und im gleichen Ton wie der Text: direkt, ohne Fachjargon,
-ohne Belehrungen.
+Änderungen bitte auf Deutsch und im gleichen Ton wie der Text: direkt, ohne Fachjargon, ohne Belehrungen.
 
 ## Lizenz
 
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de) – dieses Werk darf kopiert,
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de) dieses Werk darf kopiert,
 verbreitet und bearbeitet werden, auch kommerziell, solange der Urheber genannt wird. Der
 vollständige Lizenztext steht in [LICENSE](LICENSE).
 
@@ -99,8 +95,6 @@ Wer den Leitfaden weitergibt oder bearbeitet, nennt bitte:
 > „Sicher im Internet – auch wenn die Betrüger jetzt künstliche Intelligenz benutzen“,
 > Lizenz CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 > Quellen: siehe Seite 11 des Leitfadens. Geändert: ja/nein.
-
-Wer etwas ändert, sollte das in der Weitergabe vermerken – die Lizenz verlangt es.
 
 ## Haftungsausschluss
 
