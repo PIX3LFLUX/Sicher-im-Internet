@@ -1,0 +1,621 @@
+% !TEX program = pdflatex
+% =====================================================================
+%  Sicher im Internet – auch wenn die Betrüger jetzt künstliche Intelligenz benutzen
+%  Leitfaden, Stand: Januar 2027
+%
+%  Kompilieren (zweimal, damit „Seite X von Y“ stimmt):
+%      pdflatex Sicher-im-Internet-Leitfaden.tex
+%      pdflatex Sicher-im-Internet-Leitfaden.tex
+%  oder:  latexmk -pdf Sicher-im-Internet-Leitfaden.tex
+%  oder:  Datei in Overleaf hochladen (Compiler: pdfLaTeX)
+%
+%  Aufbau der Datei:
+%    1. Einstellungen (Pakete, Farben, Seitenränder, Kopf- und Fußzeile)
+%    2. Bausteine   (Titel, Kasten, Regel-Karten, Checkliste …)
+%    3. Inhalt      (eine Seite pro Abschnitt, jeweils mit \clearpage beendet)
+% =====================================================================
+
+\documentclass[11pt,a4paper]{scrartcl}
+
+% ---------- 1. EINSTELLUNGEN ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{microtype}
+\usepackage[scaled=0.95]{helvet}      % Helvetica als Schrift
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[a4paper,left=19mm,right=19mm,top=22mm,bottom=20mm,headheight=21.5pt,headsep=6mm,footskip=10mm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{lastpage}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, raster}   % Kastenoptik und 2-Spalten-Raster
+\usepackage{eso-pic}
+\usepackage{tikz}
+\usepackage{hyperref}
+\urlstyle{same}   % URLs in der Fließtext-Schrift (kompakter)
+
+\hypersetup{
+  pdftitle={Sicher im Internet – auch mit KI. Leitfaden},
+  pdfauthor={Zusammengestellt aus Empfehlungen von BSI, Verbraucherzentralen und Polizei},
+  pdfsubject={Schutz vor KI-gestütztem Betrug im Internet},
+  colorlinks=true, linkcolor=black, urlcolor=Blue, citecolor=black, filecolor=black
+}
+
+% ---------- Farben ----------
+\definecolor{Navy}{HTML}{0C2B52}
+\definecolor{Blue}{HTML}{0B5FD0}
+\definecolor{Teal}{HTML}{0C7A6B}
+\definecolor{Orange}{HTML}{C2452D}
+\definecolor{OrangeD}{HTML}{B53A24}
+\definecolor{Amber}{HTML}{D9A021}
+\definecolor{Ink}{HTML}{1B2733}
+\definecolor{Muted}{HTML}{5B6773}
+\definecolor{Line}{HTML}{D8DEE6}
+\definecolor{PaleBlue}{HTML}{EDF3FC}
+\definecolor{PaleTeal}{HTML}{EAF5F1}
+\definecolor{PaleOrange}{HTML}{FBEFEB}
+\definecolor{PaleAmber}{HTML}{FBF4E1}
+\definecolor{CardBg}{HTML}{F7F9FC}
+\definecolor{SageBg}{HTML}{F1F5F0}
+\definecolor{LightBlue}{HTML}{93B9EA}
+\definecolor{LightBlue2}{HTML}{C3D8F5}
+\definecolor{WhiteBody}{HTML}{E8EEF7}
+
+% ---------- Absätze ----------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.08}
+\setlength{\emergencystretch}{1.5em}   % verhindert übervolle Zeilen bei langen Wörtern
+
+% ---------- Kopf- und Fußzeile (ab Seite 2) ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{Muted}Sicher im Internet – auch mit KI}
+\fancyhead[R]{\footnotesize\color{Muted}Leitfaden}
+\fancyfoot[L]{\footnotesize\color{Muted}Stand: Januar 2027}
+\fancyfoot[R]{\footnotesize\color{Muted}Seite \thepage\ von \pageref*{LastPage}}   % \pageref*: Zahl ohne klickbaren Sprung zur letzten Seite
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Line}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+% =====================================================================
+% ---------- 2. BAUSTEINE ----------
+% =====================================================================
+
+% Seitenüberschrift: kleine grüne Zeile + großer Titel
+\newcommand{\seitenkicker}[1]{{\footnotesize\bfseries\color{Teal}#1}\par\vspace{-3pt}}
+\newcommand{\seitentitel}[1]{{\fontsize{21.5}{25.5}\selectfont\bfseries\color{Navy}\hyphenpenalty=10000\exhyphenpenalty=10000 #1\par}\vspace{-1pt}}
+
+% Zwischentitel
+\newcommand{\Zwischentitel}[1]{{\fontsize{13.5}{17}\selectfont\bfseries\color{Ink}\hyphenpenalty=10000\exhyphenpenalty=10000 #1}\par\vspace{-2pt}}
+% kleine Überschrift
+\newcommand{\Kleintitel}[1]{{\fontsize{11}{14}\selectfont\bfseries\color{Navy}#1}\par\vspace{-4pt}}
+% Einleitungssatz (etwas größer)
+\newcommand{\lead}[1]{{\fontsize{11.7}{17}\selectfont #1\par}\vspace{-2pt}}
+% kleine graue Anmerkung
+\newcommand{\klein}[1]{{\footnotesize\color{Muted}#1}}
+
+% Farbiger Kasten mit dicker linker Kante
+% Benutzung:  \begin{infobox}{Randfarbe}{Hintergrundfarbe} ... \end{infobox}
+\newtcolorbox{infobox}[3][]{
+  enhanced, sharp corners, boxrule=0pt, leftrule=2.8pt,
+  colframe=#2, colback=#3,
+  left=9pt, right=9pt, top=7pt, bottom=7pt,
+  before skip=6pt, after skip=6pt,
+  parbox=false, #1}
+
+% Nummerierte Regel-Karte: \regel{Nummer}{Titel}{Begründung}
+\newcommand{\regel}[3]{%
+  \noindent
+  \begin{tabularx}{\linewidth}{@{}p{12mm}X@{}}
+  {\fontsize{27}{27}\selectfont\bfseries\color{Blue}#1} &
+  {\fontsize{12.5}{16}\selectfont\bfseries\color{Ink}#2}\\[1pt]
+  & \small #3
+  \end{tabularx}\par\vspace{4pt}
+  {\color{Line}\hrule height 0.5pt}\par\vspace{2pt}}
+
+% Gestaltungsstil für die Betrugsmaschen-Karten
+\tcbset{
+  masche/.style={enhanced, sharp corners, boxrule=0pt, leftrule=2.8pt,
+    colframe=Orange, colback=CardBg, left=8pt, right=8pt, top=6pt, bottom=6pt,
+    before skip=0pt, after skip=0pt, fontupper=\small},
+  karte/.style={fontupper=\small}
+}
+
+% Haken-Liste (zum Ankreuzen)
+\newcommand{\haken}[1]{\item #1}
+
+% =====================================================================
+%  DOKUMENTBEGINN
+% =====================================================================
+\begin{document}
+\linespread{1.08}\selectfont
+
+% =====================================================================
+%  SEITE 1: TITEL
+% =====================================================================
+\thispagestyle{empty}
+% Farbiges Band oben (Höhe 11,1 cm) mit goldener Abschlusslinie
+\AddToShipoutPictureBG*{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[Navy] (current page.north west) rectangle ([yshift=-11.12cm]current page.north east);
+    \fill[Amber] ([yshift=-11.12cm]current page.north west) rectangle ([yshift=-11.30cm]current page.north east);
+  \end{tikzpicture}}
+
+\vspace*{0.1cm}
+{\footnotesize\bfseries\color{LightBlue}\textls[140]{LEITFADEN\, ·\, STAND: JANUAR 2027}}\par
+\vspace{0.95cm}
+{\fontsize{46}{50}\selectfont\bfseries\color{white} Sicher im Internet\par}
+\vspace{0.55cm}
+{\fontsize{20}{25}\selectfont\color{LightBlue2} auch in Zeiten von\\ künstlicher Intelligenz.\par}
+
+\vspace{5.7cm}
+{\fontsize{13.2}{20}\selectfont
+Künstliche Intelligenz verändert den Betrug im Internet: 
+perfekte E-Mails, nachgeahmte Stimmen, Anrufe in Massen. 
+Dieser Leitfaden zeigt Ihnen, wie Sie sich schützen. 
+Mit fünf Gewohnheiten und einem Plan für ca. eine Stunde um das Wichtigste anzupassen.\par}
+
+\vspace{0.55cm}
+{\footnotesize\bfseries\color{Teal}\textls[60]{Inhalt des Leitfadens}}\par
+\vspace{2pt}
+\begin{tabularx}{\linewidth}{@{}X X@{}}
+\textcolor{Teal}{\rule{5pt}{5pt}}\enspace Was KI am Betrug ändert &
+\textcolor{Teal}{\rule{5pt}{5pt}}\enspace Die fünf goldenen Regeln \\[4pt]
+\textcolor{Teal}{\rule{5pt}{5pt}}\enspace Die häufigsten Betrugsmaschen &
+\textcolor{Teal}{\rule{5pt}{5pt}}\enspace Erste Hilfe, Checkliste und Quellen \\
+\end{tabularx}
+
+\vspace{0.55cm}
+{\color{Line}\hrule height 0.6pt}
+\vspace{2pt}
+{\fontsize{11}{16}\selectfont\color{Muted}Jede Seite erklärt eine Sache. 
+Sie können den Leitfaden in zehn Minuten lesen und in einer Stunde das Wichtigste einrichten.\par}
+
+\vspace{1cm}
+\begin{infobox}{Amber}{PaleAmber}
+{\itshape\bfseries „Vertrauen Sie nicht allein darauf, was Sie sehen, hören oder lesen. 
+Prüfen Sie immer, wer wirklich mit Ihnen spricht über einen zweiten Weg. 
+
+Zeitdruck, Eile und Drohung sind immer ein Warnsignal.“}\par\vspace{2pt}
+\klein{Empfehlung der Polizei und der rote Faden durch dieses Heft.}
+\end{infobox}
+
+\vfill
+{\color{Line}\hrule height 0.6pt}
+\vspace{2pt}
+{\footnotesize\color{Muted}
+Basierend auf Empfehlungen des BSI, der Verbraucherzentralen, der Polizei und der Europäischen Bankenaufsicht.
+Quellen sind auf der letzten Seite angegeben. Dieser Leitfaden ersetzt keine Einzelberatung.\par}
+
+\clearpage
+
+% =====================================================================
+%  SEITE 2: WAS HAT SICH DURCH KI VERÄNDERT?
+% =====================================================================
+\seitenkicker{WAS HAT SICH DURCH KI VERÄNDERT?}
+\seitentitel{Die Betrüger sind besser geworden.}
+
+\lead{Früher konnte eine Betrugs-E-Mail oft einfach erkannt werden: 
+Rechtschreibfehler, holpriges Deutsch, eine seltsame Absender-Adresse. 
+Das klappt heute nicht mehr. 
+Künstliche Intelligenz (KI) macht die Tricks der Betrüger deutlich schwieriger durchschaubar.}
+
+\begin{infobox}{Blue}{PaleBlue}
+\Kleintitel{1 · Die Nachrichten sind fehlerfrei}
+KI schreibt perfekte E-Mails und SMS in der Sprache Ihrer Bank, mit Ihrem Namen, in Ihrer Muttersprache. Fehlerfreies Deutsch ist kein Beweis mehr für Echtheit.
+\end{infobox}
+
+\begin{infobox}{Teal}{PaleTeal}
+\Kleintitel{2 · Stimmen werden nachgeahmt}
+Aus wenigen Sekunden Sprachaufnahme – zum Beispiel aus einer WhatsApp-Sprachnachricht – baut KI eine täuschend echte Stimme. Am Telefon klingt es dann wie Ihre Tochter, Ihr Bruder oder eine gute Freundin.
+\end{infobox}
+
+\begin{infobox}{Orange}{PaleOrange}
+\Kleintitel{3 · Die Betrüger kommen in Massen}
+KI erledigt die Arbeit automatisch. Dieselbe Masche erreicht fast kostenlos tausende Menschen und klingt für jede Person persönlich geschrieben.
+\end{infobox}
+
+\begin{infobox}{Amber}{Navy}
+{\bfseries\color{white}Die gute Nachricht}\par\vspace{1pt}
+{\color{WhiteBody}Sie müssen keine Fälschung erkennen. 
+Die Polizei sagt selbst: Einzelne Merkmale beweisen nichts, und technische Programme, die Fälschungen aufspüren sollen, sind bis heute nicht zuverlässig. Was immer hilft, sind \textbf{Gewohnheiten}, die nicht von Ihren Augen und Ohren abhängen sondern von festen Regeln. Genau diese Regeln finden Sie in diesem Leitfaden.\par}
+\end{infobox}
+
+
+
+\vspace{1cm}
+\Zwischentitel{Künstliche Intelligenz selbst nutzen}
+\begin{infobox}{Blue}{PaleBlue}
+\textbf{Passwörter, Bankdaten, Ausweis- oder Kartennummern} gehören in keinen KI-Chat.\par
+\textbf{Fotos, Videos und Sprachaufnahmen}, nur bewusst hochladen: Daraus lassen sich täuschend echte Fälschungen bauen.\par
+\textbf{KI-Apps} nur aus dem offiziellen App Store oder Google Play laden, nicht über Werbelinks.\par
+\textbf{Einstellungen prüfen:} Speichert der Anbieter Ihre Eingaben oder nutzt er sie für das Training? Wenn möglich abschalten.
+\end{infobox}
+
+\clearpage
+
+% =====================================================================
+%  SEITE 3: DIE FÜNF GOLDENEN REGELN
+% =====================================================================
+\seitenkicker{DIE GRUNDLAGEN}
+\seitentitel{Die fünf goldenen Regeln}
+
+\lead{Diese fünf Gewohnheiten schützen Sie vor vielen Angriffen:}
+
+\regel{1}{Jedes Konto bekommt sein eigenes Passwort.}{Wenn ein Passwort gestohlen wird, ist nur ein Konto betroffen. Ein Passwort-Manager merkt sich alle Passwörter, Sie müssen sich nur eines merken.}
+\regel{2}{Konten bekommen ein zweites Schloss.}{Das zweite Schloss ist ein Code aus einer App oder Ihr Fingerabdruck („Zwei-Faktor“ oder „Passkey“). Ohne das zweite Schloss nützt einem Dieb Ihr gestohlenes Passwort nichts.}
+\regel{3}{Am Telefon: auflegen und selbst zurückrufen.}{Auch eine noch so echte Stimme ist kein Beweis. Rufen Sie die Person unter der Nummer an, die Sie selbst gespeichert haben.}
+\regel{4}{Keine Links klicken, keine Anhänge öffnen, keine Fremden an Ihr Gerät lassen.}{Unerwartete Links führen zu nachgebauten Seiten. Anhänge bringen Schadsoftware. Wer auf Ihren Bildschirm schaut, sieht alles – auch Ihre Passwörter.}
+\regel{5}{Geräte aktuell halten und Daten sichern.}{Updates schließen Sicherheitslücken. Eine Datensicherung (Backup) rettet Ihre Fotos und Unterlagen, wenn doch einmal etwas passiert.}
+
+\begin{infobox}{Teal}{PaleTeal}
+{\bfseries\color{Ink}Womit fangen Sie an?}\par\vspace{1pt}
+Mit diesen vier Konten, in dieser Reihenfolge:
+\begin{enumerate}[label=\arabic*, leftmargin=6mm, itemsep=1pt, topsep=2pt, parsep=0pt]
+  \item Ihr E-Mail-Konto
+  \item Ihr Bankkonto und Bezahlapps wie PayPal
+  \item Das Konto auf Ihrem Handy (Apple oder Google)
+  \item Apps zur Kommunikation z.B. WhatsApp, Instagram und Facebook
+\end{enumerate}
+\klein{Das E-Mail-Konto steht zuerst: Über es lässt sich fast jedes andere Konto zurücksetzen („Passwort vergessen“). Deshalb bekommt gerade dieses Konto ein eigenes, langes Passwort und auf jeden Fall ein zweites Schloss.}
+\end{infobox}
+
+\clearpage
+
+% =====================================================================
+%  SEITE 4: REGEL 1 – PASSWORT-MANAGER
+% =====================================================================
+\seitenkicker{DIE REGELN IM DETAIL · REGEL 1}
+\seitentitel{Passwörter: ein Safe für alle Konten}
+
+\lead{Ein Passwort-Manager ist ein Safe für Passwörter. 
+Er bewahrt alle Ihre Passwörter auf und generiert neue, die schwierig zu erraten sind. 
+Sie selbst müssen sich nur ein einziges Passwort merken, das für den Safe.}
+
+\Kleintitel{So richten Sie den Passwort-Manager ein:}
+\begin{enumerate}[label=\textcolor{Blue}{\bfseries\arabic*.}, leftmargin=7mm, labelsep=0.5em, itemsep=3pt, topsep=1pt, parsep=0pt]
+  \item Ein Programm für den Passwort-Manager wählen. 
+  Hier müssen Sie verstehen, was Sie tun. Wenn Sie sich unsicher sind, lassen Sie sich beraten! 
+  Nutzen Sie z.B. Passwort Manager wie Apple Passwörter wenn Sie komplett im Apple Universum unterwegs sind. 
+  Alternativen sind Keepass, Bitwarden oder 1Password. 
+  Verwenden Sie keine im Browser eingebauten Passwort-Manager!
+  Richten Sie das Ganze am Computer ein, nicht am Handy: Die Fenster sind größer, und Sie sehen besser, was Sie tun.
+  \item Ein langes Passwort für den Safe ausdenken. Am besten einen Satz, den nur Sie kennen z.B. „MeinKaterIsstGerne3Gurken!“. Diesen einen Satz merken Sie sich, sonst nichts.
+  \item Mit dem E-Mail-Konto beginnen: Dort ein neues, langes Passwort erzeugen lassen und im Passwort-Manager eintragen.
+  \item Nach und nach alle anderen Konten umstellen. Der Manager schlägt jedes Mal ein neues starkes Passwort vor und Sie müssen sich keines davon merken.
+\end{enumerate}
+
+\begin{infobox}{Teal}{PaleTeal}
+Guter Nebeneffekt: Der Passwort-Manager warnt Sie, wenn eine Internetseite nicht die echte ist, dann schlägt er das Passwort gar nicht erst vor. So schützt er Sie zusätzlich vor Betrugsseiten.
+\end{infobox}
+
+\begin{infobox}{Orange}{PaleOrange}
+{\bfseries\color{Ink}Wenn der Browser fragt, ob er das Passwort speichern soll.}\par\vspace{1pt}
+Konfigurieren Sie Chrome, Safari, Firefox und Edge so, dass neue Passwörter im Passwort-Manager gespeichert werden. 
+Speichern Sie keine Passwörter im Browser. 
+Sonst liegen Ihre Passwörter an zwei Orten. 
+Alle Passwörter gehören an einen Ort.
+\end{infobox}
+
+\Kleintitel{Gute und schlechte Passwörter zum öffnen des Passwort-Managers:}
+\begin{infobox}{Blue}{PaleBlue}
+\textbf{Gut:} ein Satz, den nur Sie kennen z.B. \textbf{KaffeeMitZimtUm7Uhr!}\par
+\textbf{Schlecht:} „Passwort123“, Ihr Geburtsdatum, der Name Ihres Hundes.\par\vspace{2pt}
+\klein{Wichtig: Diesen einen Satz schreiben Sie auf einen Zettel und legen ihn an einen sicheren Ort – nicht an den Computer. Mit ihm kommen Sie an alle anderen Passwörter wieder heran.} 
+\end{infobox}
+\clearpage
+
+% =====================================================================
+%  SEITE 5: REGEL 2 – DAS ZWEITE SCHLOSS
+% =====================================================================
+\seitenkicker{DIE REGELN IM DETAIL · REGEL 2}
+\seitentitel{Das zweite Schloss für Ihre Konten}
+
+\lead{Beim Anmelden fragt das zweite Schloss nach etwas, das nur Sie haben. 
+Das Gute daran, ein Dieb kommt nur mit Ihrem Passwort nicht weiter.}
+
+{\renewcommand{\arraystretch}{1.3}\arrayrulecolor{Line}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{27mm} X >{\raggedright\arraybackslash}p{40mm}@{}}
+\hline
+\rowcolor{Navy}{\color{white}\bfseries Art des 2. Schlosses} & {\color{white}\bfseries So funktioniert es} & {\color{white}\bfseries Wie gut es ist} \\[1pt]
+\hline
+\textbf{SMS-Code} & Sie bekommen eine SMS mit einer Zahl. & Gut \\
+\hline
+\rowcolor{PaleBlue}\textbf{App-Code} & In Ihrem Passwort Manager integriert oder eine extra App auf dem Handy (z.B. Google Authenticator, Microsoft Authenticator oder die App Ihrer Bank) zeigt alle 30 Sekunden eine neue Zahl. & \textcolor{Teal}{\bfseries Sehr gut} \\
+\hline
+\textbf{Passkey} & Anmelden ohne Passwort: mit Fingerabdruck, Gesicht oder der PIN des Handys. Der Schlüssel bleibt bei Ihnen: im Passwort-Manager oder auf dem Gerät. & \textcolor{Teal}{\bfseries Am besten} \\
+\hline
+\end{tabularx}}
+\vspace{0.5cm}
+
+\Kleintitel{So geht es am Beispiel Ihres E-Mail-Kontos:}
+\begin{enumerate}[label=\textcolor{Blue}{\bfseries\arabic*.}, leftmargin=7mm, labelsep=0.5em, itemsep=2.5pt, topsep=1pt, parsep=0pt]
+  \item E-Mail-Konto im Browser öffnen und anmelden. Am besten am Computer, nicht am Handy: Die Fenster sind größer, und die Backup-Codes lassen sich leichter drucken.
+  \item In den Einstellungen den Punkt „Sicherheit“ oder „Anmeldung“ suchen.
+  \item „Zwei-Faktor-Authentifizierung“ einschalten. Oft heißt das auch „Bestätigung in zwei Schritten“. Wählen Sie dabei die Option „Authentifizierungs-App“.
+  \item Den angezeigten Code mit der App scannen. Die App zeigt ab jetzt alle 30 Sekunden eine neue Zahl.
+\end{enumerate}
+
+\begin{infobox}{Amber}{PaleAmber}
+{\bfseries\color{Ink}5 · Der Schritt, der am häufigsten übersprungen wird: die Backup-Codes}\par\vspace{1pt}
+Gleich danach zeigt Ihnen das Konto eine Liste von Einmal-Codes. Drucken Sie sie aus und legen Sie sie zu Hause an einen sicheren Ort – nicht ins Handy, das ist im Ernstfall weg, und nicht in den Geldbeutel.\par
+\vspace{1pt}
+Ohne diese Codes und ohne Handy kommen Sie in Ihr Konto nicht mehr hinein. Sie sind der Grund, warum das zweite Schloss Sie nicht aussperrt: Ihr Notschlüssel.
+\end{infobox}
+
+\begin{infobox}{Orange}{PaleOrange}
+{\bfseries\color{Ink}Achtung: Niemals einen Code weitergeben.}\par\vspace{1pt}
+Nicht an die Bank, nicht an die Polizei, nicht an den angeblichen Support und auch nicht am Telefon an Ihre „Tochter“. 
+\bfseries Niemand, der es ernst meint, fragt nach dem Code für das 2. Schloss.
+\end{infobox}
+
+\Kleintitel{Passkey: auf den Speicherort kommt es an}
+Wo ein Passkey angeboten wird, richten Sie ihn zusätzlich ein, er ist am bequemsten und schützt am besten. 
+Beim Anlegen fragt Ihr Gerät, wo er gespeichert werden soll – oft stehen drei bis fünf Orte zur Auswahl: der Schlüsselbund des Geräts, die Cloud von Apple, Google oder Microsoft, oder Ihr Passwort-Manager. 
+Wählen Sie Passwort-Manager, also der Ort an dem auch Ihre Passwörter gespeichert sind. 
+Wird Ihr Passwort-Manager nicht angeboten, lassen Sie den Passkey besser weg und bleiben beim App-Code.\par
+
+\clearpage
+
+% =====================================================================
+%  SEITE 6: REGEL 3 UND REGEL 4
+% =====================================================================
+\seitenkicker{DIE REGELN IM DETAIL · REGEL 3 UND 4}
+\seitentitel{Anrufe, Links und QR-Codes}
+
+{\footnotesize\bfseries\color{Teal}REGEL 3}\par\vspace{-3pt}
+\Zwischentitel{Am Telefon: auflegen und selbst zurückrufen}
+Bei jeder unerwarteten Geldforderung – egal, wer dran ist – gilt dieselbe Regel: \textbf{auflegen, und selbst zurückrufen.} Wählen Sie die Nummer, die Sie selbst gespeichert haben, oder die auf Ihrer Bankkarte steht. Nicht die Nummer, die der Anrufer nennt.
+
+Die angezeigte Nummer ist kein Beweis: Sie lässt sich fälschen. Auch die echte Nummer Ihrer Bank kann auf dem Display erscheinen.
+
+\begin{infobox}{Amber}{PaleAmber}
+{\bfseries\color{red}Vereinbaren Sie mit Ihren Angehörigen ein Geheimwort.}\par\vspace{1pt}
+Bei einem angeblichen Notruf fragen Sie danach oder nach etwas, das nur die echte Person weiß. 
+Der Anrufer sagt, sein Handy sei verloren oder kaputt, deshalb rufe er von einer fremden Nummer an. 
+Zurückrufen geht dann nicht. 
+Genau dafür ist das Geheimwort da.
+
+Und: \textbf{Auflegen ist nicht unhöflich. Auflegen ist klug.}
+\end{infobox}
+\Kleintitel{Diese Sätze sind Alarmsignale:}
+\begin{itemize}[label={\color{Orange}\small$\bullet$}, leftmargin=6mm, itemsep=2pt, topsep=1pt, parsep=0pt]
+  \item „Mama, ich hatte einen Unfall, ich brauche sofort Geld.“
+  \item „Ihr Konto wurde gesperrt. Wir müssen das jetzt gemeinsam lösen.“
+  \item „Hier ist die Polizei. Sie müssen uns helfen und niemandem etwas sagen.“
+  \item „Nur heute: Wenn Sie jetzt nicht handeln, ist Ihr Geld weg.“
+  \item „Bitte sagen Sie niemandem etwas davon.“
+  \item „Mein Handy ist kaputt, das ist meine neue Nummer.“
+\end{itemize}
+
+
+\vspace{1cm}
+{\footnotesize\bfseries\color{Teal}REGEL 4}\par\vspace{-3pt}
+\Zwischentitel{Keine Links, keine Anhänge, kein Fremder am Bildschirm}
+\textbf{Niemals auf Links in unerwarteten E-Mails oder SMS klicken.} Tippen Sie die Adresse Ihrer Bank selbst in den Browser, oder öffnen Sie die offizielle App. Prüfen Sie die Adresse in der Browserzeile: Betrüger ändern oft nur einzelne Buchstaben.\par
+\textbf{Anhänge von Unbekannten nicht öffnen} auch nicht, wenn sie wie eine Rechnung, ein Foto oder ein Paketschein aussehen.\par
+\textbf{QR-Codes nur scannen, wenn Sie die Quelle kennen.} Aufkleber über dem Original können gefälscht sein, etwa an Parkautomaten und Ladesäulen. Und: Betrüger verschicken inzwischen echte Briefe mit Banklogo, sogar als Einschreiben, die zum Scannen eines QR-Codes auffordern. Banken fordern so nie zur „Verifizierung“ auf: Solche Briefe sind gefälscht. Rufen Sie bei Verdacht bei der Bank an, über die Nummer die Sie bereits kennen.\par
+\textbf{Niemals ein Programm installieren, weil jemand am Telefon darum bittet} auch nicht „TeamViewer“, „AnyDesk“ oder „Fernwartung“, und auch nicht im Namen von z.B. Microsoft oder Ihrer Bank.\par
+\textbf{Der Druck ist das Warnzeichen:} Je mehr Eile und Drohung, desto eher Betrug. Die Betrüger wollen, dass Sie nicht nachdenken.
+
+\clearpage
+
+% =====================================================================
+%  SEITE 7: REGEL 5 + CHECKLISTE
+% =====================================================================
+\seitenkicker{DIE REGELN IM DETAIL · REGEL 5}
+\seitentitel{Updates, Datensicherung – und Ihre erste Stunde}
+
+\lead{Sicherheitslücken in Programmen sind für Betrüger wie offene Fenster. Updates schließen sie. Eine Datensicherung (Backup) ist Ihre Versicherung: Wenn Ihr Computer verschlüsselt oder gelöscht wird, haben Sie Ihre Fotos und Unterlagen woanders noch.}
+
+\begin{itemize}[label={\color{Orange}\small$\bullet$}, leftmargin=6mm, itemsep=3pt, topsep=1pt, parsep=0pt]
+  \item \textbf{Automatische Updates einschalten} – beim Handy, beim Computer und im Browser. Sie laufen dann meist nachts im Hintergrund.
+  \item \textbf{Ein Gerät, das keine Updates mehr bekommt} (etwa älter als sechs bis acht Jahre), sollte ersetzt werden.
+  \item \textbf{Datensicherung:} eine externe Festplatte, die Sie einmal im Monat anschließen, oder ein Cloud-Speicher. Wichtig: Die Sicherung darf nicht am selben Gerät hängen wie die Originale. Faustregel „3-2-1“: drei Kopien, auf zwei verschiedenen Speichern, eine davon außer Haus.
+  \item \textbf{Der Router:} Ab Werk hat er ein Passwort, das in Anleitungen im Internet steht – das muss geändert werden, und seine Software (Firmware) muss aktuell sein. Das ist erfahrungsgemäß fummelig: Lassen Sie sich dabei helfen. Ein eigenes Gästenetz für Besuch ist eine sinnvolle Ergänzung, wenn Sie oft Gäste haben – ein Muss ist es nicht.
+  \item \textbf{Im öffentlichen WLAN} (Café, Bahnhof, Hotel) keine Bankgeschäfte machen und keine Passwörter eingeben, oder ein VPN nutzen. Besser erst gar nicht mit öffentlichen WLANs verbinden. 
+  \item \textbf{Apps nur aus dem offiziellen App Store oder Google Play laden} – nicht über Links.
+  \item \textbf{Keine Programme aus E-Mail-Anhängen oder von Werbeseiten installieren.}
+\end{itemize}
+
+\begin{infobox}{Teal}{SageBg}
+{\bfseries\color{Ink}Ihre erste Stunde – zum Ankreuzen}\par\vspace{1pt}
+\klein{Gehen Sie die Liste in Ruhe durch. Jeder Haken ist ein Angriff, der an Ihnen abprallt.}
+\begin{itemize}[label={\color{Ink}$\square$}, leftmargin=7mm, labelsep=0.6em, itemsep=3pt, topsep=3pt, parsep=0pt]
+  \haken{Passwort-Manager einrichten und mit dem E-Mail-Konto beginnen}
+  \haken{E-Mail-Konto: neues langes Passwort und zweites Schloss (2FA oder Passkey)}
+  \haken{Bank und PayPal: zweites Schloss einschalten}
+  \haken{Handy-Konto (Apple oder Google): zweites Schloss und Passkey}
+  \haken{Passkey einrichten, wo er angeboten wird}
+  \haken{Automatische Updates einschalten – Handy, Computer, Browser}
+  \haken{Datensicherung einrichten (Festplatte oder Cloud)}
+  \haken{Router: neues Passwort und aktuelle Firmware – dabei helfen lassen}
+  \haken{Familien-Geheimwort verabreden}
+  \haken{Drei Sätze mit Angehörigen besprechen: „Ich lege auf und rufe zurück.“ · „Niemand fragt nach einem Code.“ · „Die Bank schickt mich nie zum Geldabheben.“}
+  \haken{Notrufnummer zum Karte sperren 116116 im Telefon speichern}
+\end{itemize}
+\klein{Was zu knifflig ist – Router, Gästenetz, Firmware – machen Sie nicht allein. Bitten Sie jemanden, der das schon gemacht hat, oder fragen Sie beim Anbieter.}
+\end{infobox}
+
+\clearpage
+
+% =====================================================================
+%  SEITE 8: DIE HÄUFIGSTEN BETRUGSMASCHEN
+% =====================================================================
+\seitenkicker{DIE HÄUFIGSTEN MASCHEN}
+\seitentitel{Zehn Betrugsmaschen – und Ihre Antwort}
+
+\lead{Die Muster sind immer gleich: Druck, Eile, eine bekannte Stimme oder ein bekannter Name.}
+
+\begin{tcbraster}[raster columns=2, raster equal height=rows, raster column skip=9pt, raster row skip=8pt]
+\begin{tcolorbox}[masche]
+{\bfseries\color{OrangeD}Der Anruf von Ihrem Kind}\par\vspace{1pt}
+\textbf{So reagieren Sie:} Auflegen und Ihr Kind unter der gespeicherten Nummer anrufen. Sagt der Anrufer, sein Handy sei weg oder kaputt: nach dem Familien-Geheimwort fragen. Niemals Geld überweisen, keinem „Boten“ Geld geben.
+\end{tcolorbox}
+\begin{tcolorbox}[masche]
+{\bfseries\color{OrangeD}Die Bank: „Ihr Konto ist gesperrt“}\par\vspace{1pt}
+\textbf{So reagieren Sie:} Auflegen. Die Bank unter der Nummer auf Ihrer Karte anrufen. Banken fragen nie nach einer TAN und schicken Sie nie zu einer Überweisung „auf ein sicheres Konto“. Ein Brief mit Banklogo und QR-Code ist gefälscht.
+\end{tcolorbox}
+\begin{tcolorbox}[masche]
+{\bfseries\color{OrangeD}Die Polizei oder das Amt ruft an}\par\vspace{1pt}
+\textbf{So reagieren Sie:} Auflegen. Die Polizei ruft niemanden an, um Geld zu verlangen, und die 110 erscheint nie bei offiziellen Anrufen auf dem Display. Im Zweifel selbst bei der örtlichen Dienststelle anrufen.
+\end{tcolorbox}
+\begin{tcolorbox}[masche]
+{\bfseries\color{OrangeD}„Ihr Computer hat ein Problem“}\par\vspace{1pt}
+\textbf{So reagieren Sie:} Auflegen. Niemals ein Programm installieren, das Fernzugriff erlaubt. Niemals bezahlen. Microsoft oder die Telekom rufen wegen so etwas nicht an.
+\end{tcolorbox}
+\begin{tcolorbox}[masche]
+{\bfseries\color{OrangeD}SMS: „Ihr Paket wartet“}\par\vspace{1pt}
+\textbf{So reagieren Sie:} Nicht auf den Link tippen. Wenn Sie wirklich ein Paket erwarten, prüfen Sie die Sendungsnummer in der offiziellen App des Paketdienstes.
+\end{tcolorbox}
+\begin{tcolorbox}[masche]
+{\bfseries\color{OrangeD}Link über WhatsApp}\par\vspace{1pt}
+\textbf{So reagieren Sie:} Eine Nachricht mit einem Link kommt von einem bekannten Kontakt. Nicht antippen, nichts eingeben, keinen Code weitergeben. Den Absender anrufen und fragen.
+\end{tcolorbox}
+\begin{tcolorbox}[masche]
+{\bfseries\color{OrangeD}Geldanlage mit Prominenten}\par\vspace{1pt}
+\textbf{So reagieren Sie:} Nicht anklicken. Anzeigen mit täuschend echten Prominenten-Bildern sind fast immer Betrug. Seriöse Geldanlagen werden nicht per WhatsApp oder Instagram beworben.
+\end{tcolorbox}
+\begin{tcolorbox}[masche]
+{\bfseries\color{OrangeD}Der Fake-Shop}\par\vspace{1pt}
+\textbf{So reagieren Sie:} Nur bei bekannten Händlern kaufen. Auf Rechnung oder mit Käuferschutz zahlen, nie per Vorkasse. Bei Zweifeln: Impressum und Bewertungen prüfen.
+\end{tcolorbox}
+\begin{tcolorbox}[masche]
+{\bfseries\color{OrangeD}„Hilfe“ beim Geld-Zurückholen}\par\vspace{1pt}
+\textbf{So reagieren Sie:} Nicht zahlen. Anzeigen auf Facebook oder Instagram versprechen, Ihr verlorenes Geld zurückzuholen, angeblich „mit dem BKA“. Behörden fordern nie Vorabgebühren und werben nicht im Internet. Wenden Sie sich an die Polizei.
+\end{tcolorbox}
+\begin{tcolorbox}[masche]
+{\bfseries\color{OrangeD}Die große Liebe aus dem Internet}\par\vspace{1pt}
+\textbf{So reagieren Sie:} Kein Geld schicken, auch nicht für eine „Operation“, ein Flugticket oder Zoll. Wer Sie liebt, braucht Ihr Geld nicht. Hinter KI-Fotos und lieben Nachrichten stecken oft Betrüger.
+\end{tcolorbox}
+\end{tcbraster}
+
+\begin{infobox}{Teal}{PaleTeal}
+{\bfseries\color{Ink}Drei Fragen, die Sie immer stellen können}\par\vspace{1pt}
+1\quad Wer schreibt oder ruft an und woher kennt diese Person mich?\par
+2\quad Was soll ich tun und warum muss es so schnell gehen?\par
+3\quad Kann ich das über einen zweiten Weg prüfen?
+\end{infobox}
+
+\clearpage
+
+% =====================================================================
+%  SEITE 9: WENN ES DOCH PASSIERT IST
+% =====================================================================
+\seitenkicker{WENN ES DOCH PASSIERT IST}
+\seitentitel{Erste Hilfe}
+
+\lead{Es kann jede und jeden treffen. Die Betrüger sind Profis. Wichtig: handeln und sich nicht schämen.}
+
+\begin{infobox}{Orange}{PaleOrange}
+{\bfseries\color{Ink}1 · Sofort die Bank anrufen}\par\vspace{1pt}
+Wenn Geld oder Bankdaten weg sind: Konto und Karte sperren lassen. Der Sperrnotruf \textbf{116 116} ist rund um die Uhr erreichbar und kostenlos (aus dem Ausland: +49 116 116).
+\end{infobox}
+
+\begin{infobox}{Blue}{PaleBlue}
+{\bfseries\color{Ink}2 · Passwörter ändern}\par\vspace{1pt}
+Zuerst beim E-Mail-Konto, dann bei allen anderen. Bei wichtigen Konten in den Sicherheitseinstellungen „alle Geräte abmelden“.
+\end{infobox}
+
+\begin{infobox}{Blue}{PaleBlue}
+{\bfseries\color{Ink}3 · Beweise sichern}\par\vspace{1pt}
+Screenshots, Telefonnummern, Nachrichten, Überweisungsbelege. Nichts löschen auch die E-Mails nicht.
+\end{infobox}
+
+\begin{infobox}{Blue}{PaleBlue}
+{\bfseries\color{Ink}4 · Anzeige erstatten}\par\vspace{1pt}
+Bei jeder Polizeidienststelle oder online über die „Online-Wache“ Ihrer Landespolizei.
+\end{infobox}
+
+\begin{infobox}{Blue}{PaleBlue}
+{\bfseries\color{Ink}5 · Nichts nachzahlen}\par\vspace{1pt}
+Wenn jemand anruft, schreibt oder auf Facebook wirbt und verspricht, das Geld zurückzuholen: Das ist meist der nächste Betrug („Recovery Fraud“). Behörden wie das BKA fordern dafür nie Vorabgebühren.
+\end{infobox}
+
+\begin{infobox}{Amber}{PaleAmber}
+{\bfseries\color{Ink}Haben Sie schon überwiesen?}\par\vspace{1pt}
+Rufen Sie sofort Ihre Bank an je schneller, desto größer die Chance, die Überweisung noch zu stoppen. Eine Rückholung ist aber nicht garantiert.
+\end{infobox}
+
+\begin{infobox}{Teal}{SageBg}
+{\bfseries\color{Ink}Und noch etwas: Schämen Sie sich nicht.}\par\vspace{1pt}
+Sie sind Opfer einer Straftat geworden - begangen von Profis. Erzählen Sie davon, damit andere gewarnt sind, und lassen Sie sich helfen.
+\end{infobox}
+
+\clearpage
+
+% =====================================================================
+%  SEITE 10: WORTKUNDE, HILFE, WEITERLESEN
+% =====================================================================
+\seitenkicker{ZUM SCHLUSS}
+\seitentitel{Hilfe und Weiterlesen}
+
+\begin{infobox}{Teal}{SageBg}
+\textbf{Passwort-Manager} ein Programm wie ein Safe. Es bewahrt alle Ihre Passwörter auf und erfindet neue. Sie merken sich nur eines.\par
+\textbf{Zwei-Faktor (2FA)} das zweite Schloss beim Anmelden: zusätzlich zum Passwort ein Code aus einer App oder ein Fingerabdruck.\par
+\textbf{Passkey} anmelden ohne Passwort in Kombination mit Fingerabdruck, Gesicht oder PIN. Funktioniert nur auf der echten Internetseite, nicht auf Betrugsseiten.
+\end{infobox}
+
+\Zwischentitel{Wo Sie Hilfe bekommen}
+\textbf{Verbraucherzentrale:} kostenlose Beratung und Web-Seminare „Schutz vor Cybercrime“, gemeinsam mit den Landeskriminalämtern. \textbf{verbraucherzentrale.de}\par
+\textbf{Polizei:} \textbf{polizei-beratung.de} und jede örtliche Polizeidienststelle. Anzeige online über die „Online-Wache“ Ihrer Landespolizei.\par
+\textbf{Ihre Bank:} bei verdächtigen Abbuchungen sofort anrufen die Nummer steht auf Ihrer Karte.\par
+\textbf{Einstellungen, die zu knifflig sind:} Router, Gästenetz, Firmware. Dafür gibt es keinen Preis fürs Alleinmachen: Bitten Sie jemanden, der sich auskennt, oder fragen Sie beim Anbieter.
+
+\Zwischentitel{Zum Weiterlesen (alles kostenlos)}
+\begin{itemize}[label={\color{Orange}\small$\bullet$}, leftmargin=6mm, itemsep=2.5pt, topsep=1pt, parsep=0pt]
+  \item BSI – \href{https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Broschueren/Wegweiser_Checklisten_Flyer/Brosch_A6_Kuenstliche_Intelligenz.pdf?__blob=publicationFile\&v=20}{\textit{„Künstliche Intelligenz sicher nutzen“}} (Broschüre), \href{https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Accountschutz/Passkeys/passkeys-anmelden-ohne-passwort_node.html}{\textit{„Passkeys – anmelden ohne Passwort“}} und \href{https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Router-WLAN-VPN/Sicherheitstipps-fuer-privates-und-oeffentliches-WLAN/sicherheitstipps-fuer-privates-und-oeffentliches-wlan_node.html}{\textit{„Sicherheitstipps für privates und öffentliches WLAN“}}: \textbf{bsi.bund.de} $\rightarrow$ Verbraucherinnen und Verbraucher
+  \item Verbraucherzentrale – \href{https://www.verbraucherzentrale.de/sicher-im-internet-handy-tablet-und-pc-schuetzen-69691}{\textit{„Sicher im Internet: Handy, Tablet und PC schützen“}} und \href{https://www.verbraucherzentrale-niedersachsen.de/wissen/digitale-welt/datenschutz/was-sind-deepfakes-warnzeichen-erkennen-und-kibetrug-besser-vermeiden-127505}{\textit{„Was sind Deepfakes?“}}: \textbf{verbraucherzentrale.de}
+  \item \href{https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/}{Polizeiliche Kriminalprävention – \textit{Gefahren im Internet}: \textbf{polizei-beratung.de}}
+  \item \href{https://www.eba.europa.eu/sites/default/files/2026-01/fa63af9a-bafd-4821-baee-48c7c8fb6490/Online\%20financial\%20frauds\%20and\%20scams\%20in\%20an\%20AI\%20world_LI_DE.pdf}{Europäische Bankenaufsicht (EBA) – \textit{„Finanzieller Betrug im Internet mit Hilfe von KI“} (deutsch, als PDF): \textbf{eba.europa.eu}}
+  \item \href{https://www.bka.de/SharedDocs/Kurzmeldungen/DE/Warnhinweise/261027_FakeWerbeanzeigen.html}{Bundeskriminalamt – aktuelle Warnmeldungen, z.B. zu „Recovery Fraud“: \textbf{bka.de}}
+  \item \href{https://www.verbraucherzentrale.de/wissen/digitale-welt/phishingradar/phishingradar-aktuelle-warnungen-6059}{Verbraucherzentrale – Phishing-Radar mit aktuellen Warnungen: \textbf{\mbox{verbraucherzentrale.de}}}
+\end{itemize}
+
+\begin{infobox}{Amber}{Navy}
+{\bfseries\color{white}Und wenn Sie sich nur eines merken}\par\vspace{1pt}
+{\color{WhiteBody}Nötig ist kein Technikwissen fünf Gewohnheiten reichen: ein Passwort-Manager, ein zweites Schloss, die Rückruf-Regel, keine Links und kein Fernzugriff, aktuelle Geräte mit Datensicherung. Alles andere ist Feinheit.\par}
+\end{infobox}
+
+\klein{Dieser Leitfaden fasst öffentliche Empfehlungen des BSI, der Verbraucherzentralen, der Polizei und der Europäischen Bankenaufsicht zusammen. Stand: Januar 2027.}
+
+\clearpage
+
+% =====================================================================
+%  ANHANG: QUELLEN (alle Links im PDF anklickbar)
+% =====================================================================
+\seitenkicker{ANHANG}
+\seitentitel{Quellen}
+\klein{Alle Angaben wurden im Januar 2027 geprüft. Die Links sind im PDF anklickbar.}
+
+{\scriptsize
+\begin{itemize}[label={\color{Teal}\small$\bullet$}, leftmargin=5mm, itemsep=3pt, topsep=1pt, parsep=0pt]
+  \item \textbf{BSI:} \textit{Künstliche Intelligenz sicher nutzen} (Broschüre, 2024).\par{\raggedright\href{https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Broschueren/Wegweiser_Checklisten_Flyer/Brosch_A6_Kuenstliche_Intelligenz.pdf?__blob=publicationFile\&v=20}{\textcolor{Blue}{https:/\allowbreak{}/\allowbreak{}www.bsi.bund.de/\allowbreak{}SharedDocs/\allowbreak{}Downloads/\allowbreak{}DE/\allowbreak{}BSI/\allowbreak{}Publikationen/\allowbreak{}Broschueren/\allowbreak{}Wegweiser\_Checklisten\_Flyer/\allowbreak{}Brosch\_A6\_Kuenstliche\_Intelligenz.pdf?\_\_blob=publicationFile\&v=20}}\par}
+  \item \textbf{BSI:} \textit{Passwörter verwalten mit einem Passwort-Manager}.\par{\raggedright\href{https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Accountschutz/Sichere-Passwoerter-erstellen/Passwort-Manager/passwort-manager_node.html}{\textcolor{Blue}{https:/\allowbreak{}/\allowbreak{}www.bsi.bund.de/\allowbreak{}DE/\allowbreak{}Themen/\allowbreak{}Verbraucherinnen-\allowbreak{}und-\allowbreak{}Verbraucher/\allowbreak{}Informationen-\allowbreak{}und-\allowbreak{}Empfehlungen/\allowbreak{}Cyber-\allowbreak{}Sicherheitsempfehlungen/\allowbreak{}Accountschutz/\allowbreak{}Sichere-\allowbreak{}Passwoerter-\allowbreak{}erstellen/\allowbreak{}Passwort-\allowbreak{}Manager/\allowbreak{}passwort-\allowbreak{}manager\_node.html}}\par}
+  \item \textbf{BSI:} \textit{Passkeys – anmelden ohne Passwort}.\par{\raggedright\href{https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Accountschutz/Passkeys/passkeys-anmelden-ohne-passwort_node.html}{\textcolor{Blue}{https:/\allowbreak{}/\allowbreak{}www.bsi.bund.de/\allowbreak{}DE/\allowbreak{}Themen/\allowbreak{}Verbraucherinnen-\allowbreak{}und-\allowbreak{}Verbraucher/\allowbreak{}Informationen-\allowbreak{}und-\allowbreak{}Empfehlungen/\allowbreak{}Cyber-\allowbreak{}Sicherheitsempfehlungen/\allowbreak{}Accountschutz/\allowbreak{}Passkeys/\allowbreak{}passkeys-\allowbreak{}anmelden-\allowbreak{}ohne-\allowbreak{}passwort\_node.html}}\par}
+  \item \textbf{BSI:} \textit{Vergleich gängiger Verfahren der Zwei-Faktor-Authentisierung}.\par{\raggedright\href{https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Accountschutz/Zwei-Faktor-Authentisierung/Bewertung-2FA-Verfahren/bewertung-2fa-verfahren_node.html}{\textcolor{Blue}{https:/\allowbreak{}/\allowbreak{}www.bsi.bund.de/\allowbreak{}DE/\allowbreak{}Themen/\allowbreak{}Verbraucherinnen-\allowbreak{}und-\allowbreak{}Verbraucher/\allowbreak{}Informationen-\allowbreak{}und-\allowbreak{}Empfehlungen/\allowbreak{}Cyber-\allowbreak{}Sicherheitsempfehlungen/\allowbreak{}Accountschutz/\allowbreak{}Zwei-\allowbreak{}Faktor-\allowbreak{}Authentisierung/\allowbreak{}Bewertung-\allowbreak{}2FA-\allowbreak{}Verfahren/\allowbreak{}bewertung-\allowbreak{}2fa-\allowbreak{}verfahren\_node.html}}\par}
+  \item \textbf{BSI:} \textit{Sicherheitstipps für privates und öffentliches WLAN}.\par{\raggedright\href{https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Informationen-und-Empfehlungen/Cyber-Sicherheitsempfehlungen/Router-WLAN-VPN/Sicherheitstipps-fuer-privates-und-oeffentliches-WLAN/sicherheitstipps-fuer-privates-und-oeffentliches-wlan_node.html}{\textcolor{Blue}{https:/\allowbreak{}/\allowbreak{}www.bsi.bund.de/\allowbreak{}DE/\allowbreak{}Themen/\allowbreak{}Verbraucherinnen-\allowbreak{}und-\allowbreak{}Verbraucher/\allowbreak{}Informationen-\allowbreak{}und-\allowbreak{}Empfehlungen/\allowbreak{}Cyber-\allowbreak{}Sicherheitsempfehlungen/\allowbreak{}Router-\allowbreak{}WLAN-\allowbreak{}VPN/\allowbreak{}Sicherheitstipps-\allowbreak{}fuer-\allowbreak{}privates-\allowbreak{}und-\allowbreak{}oeffentliches-\allowbreak{}WLAN/\allowbreak{}sicherheitstipps-\allowbreak{}fuer-\allowbreak{}privates-\allowbreak{}und-\allowbreak{}oeffentliches-\allowbreak{}wlan\_node.html}}\par}
+  \item \textbf{BSI:} \textit{Bescherung für Cyberkriminelle? BSI warnt vor Online-Betrug in der Vorweihnachtszeit} (Pressemitteilung, 2.12.2026).\par{\raggedright\href{https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261202_Online-Betrug-Weihnachtsgeschaeft.html}{\textcolor{Blue}{https:/\allowbreak{}/\allowbreak{}www.bsi.bund.de/\allowbreak{}DE/\allowbreak{}Service-\allowbreak{}Navi/\allowbreak{}Presse/\allowbreak{}Pressemitteilungen/\allowbreak{}Presse2026/\allowbreak{}261202\_Online-\allowbreak{}Betrug-\allowbreak{}Weihnachtsgeschaeft.html}}\par}
+  \item \textbf{BSI:} \textit{Cybersicherheitsmonitor 2026: Online-Betrug \& Künstliche Intelligenz}.\par{\raggedright\href{https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Leistungen-und-Kooperationen/Digitaler-Verbraucherschutz/Digitalbarometer/Online-Betrug2026/cymon2026_online-betrug.html}{\textcolor{Blue}{https:/\allowbreak{}/\allowbreak{}www.bsi.bund.de/\allowbreak{}DE/\allowbreak{}Themen/\allowbreak{}Verbraucherinnen-\allowbreak{}und-\allowbreak{}Verbraucher/\allowbreak{}Leistungen-\allowbreak{}und-\allowbreak{}Kooperationen/\allowbreak{}Digitaler-\allowbreak{}Verbraucherschutz/\allowbreak{}Digitalbarometer/\allowbreak{}Online-\allowbreak{}Betrug2026/\allowbreak{}cymon2026\_online-\allowbreak{}betrug.html}}\par}
+  \item \textbf{Polizei Bayern:} \textit{Internetkriminalität mit Künstlicher Intelligenz} (5.11.2026).\par{\raggedright\href{https://www.polizei.bayern.de/kriminalitaet/internetkriminalitaet/111011/index.html}{\textcolor{Blue}{https:/\allowbreak{}/\allowbreak{}www.polizei.bayern.de/\allowbreak{}kriminalitaet/\allowbreak{}internetkriminalitaet/\allowbreak{}111011/\allowbreak{}index.html}}\par}
+  \item \textbf{Polizeiliche Kriminalprävention der Länder und des Bundes:} \textit{Gefahren im Internet}.\par{\raggedright\href{https://www.polizei-beratung.de/themen-und-tipps/gefahren-im-internet/}{\textcolor{Blue}{https:/\allowbreak{}/\allowbreak{}www.polizei-\allowbreak{}beratung.de/\allowbreak{}themen-\allowbreak{}und-\allowbreak{}tipps/\allowbreak{}gefahren-\allowbreak{}im-\allowbreak{}internet/\allowbreak{}}}\par}
+  \item \textbf{Polizei NRW, Prävention:} \textit{Vorsicht Quishing: Gefälschte Einschreiben mit QR-Codes} (14.12.2026).\par{\raggedright\href{http://praevention.polizei.nrw/meldungen/vorsicht-quishing-gefaelschte-einschreiben-mit-qr-codes}{\textcolor{Blue}{http:/\allowbreak{}/\allowbreak{}praevention.polizei.nrw/\allowbreak{}meldungen/\allowbreak{}vorsicht-\allowbreak{}quishing-\allowbreak{}gefaelschte-\allowbreak{}einschreiben-\allowbreak{}mit-\allowbreak{}qr-\allowbreak{}codes}}\par}
+  \item \textbf{Bundeskriminalamt:} \textit{Warnmeldung „Recovery Fraud“} (27.10.2026).\par{\raggedright\href{https://www.bka.de/SharedDocs/Kurzmeldungen/DE/Warnhinweise/261027_FakeWerbeanzeigen.html}{\textcolor{Blue}{https:/\allowbreak{}/\allowbreak{}www.bka.de/\allowbreak{}SharedDocs/\allowbreak{}Kurzmeldungen/\allowbreak{}DE/\allowbreak{}Warnhinweise/\allowbreak{}261027\_FakeWerbeanzeigen.html}}\par}
+  \item \textbf{Bundesnetzagentur:} \textit{Manipulation von Rufnummern}.\par{\raggedright\href{https://www.bundesnetzagentur.de/DE/Vportal/TK/Aerger/Faelle/Manipulation/start.html}{\textcolor{Blue}{https:/\allowbreak{}/\allowbreak{}www.bundesnetzagentur.de/\allowbreak{}DE/\allowbreak{}Vportal/\allowbreak{}TK/\allowbreak{}Aerger/\allowbreak{}Faelle/\allowbreak{}Manipulation/\allowbreak{}start.html}}\par}
+  \item \textbf{Verbraucherzentrale:} \textit{Sicher im Internet: Handy, Tablet und PC schützen}.\par{\raggedright\href{https://www.verbraucherzentrale.de/sicher-im-internet-handy-tablet-und-pc-schuetzen-69691}{\textcolor{Blue}{https:/\allowbreak{}/\allowbreak{}www.verbraucherzentrale.de/\allowbreak{}sicher-\allowbreak{}im-\allowbreak{}internet-\allowbreak{}handy-\allowbreak{}tablet-\allowbreak{}und-\allowbreak{}pc-\allowbreak{}schuetzen-\allowbreak{}69691}}\par}
+  \item \textbf{Verbraucherzentrale:} \textit{Sind Passwort-Manager sinnvoll?}\par{\raggedright\href{https://www.verbraucherzentrale.de/wissen/digitale-welt/datenschutz/sind-passwortmanager-sinnvoll-114154}{\textcolor{Blue}{https:/\allowbreak{}/\allowbreak{}www.verbraucherzentrale.de/\allowbreak{}wissen/\allowbreak{}digitale-\allowbreak{}welt/\allowbreak{}datenschutz/\allowbreak{}sind-\allowbreak{}passwortmanager-\allowbreak{}sinnvoll-\allowbreak{}114154}}\par}
+  \item \textbf{Verbraucherzentrale Niedersachsen:} \textit{Was sind Deepfakes?} (25.11.2026).\par{\raggedright\href{https://www.verbraucherzentrale-niedersachsen.de/wissen/digitale-welt/datenschutz/was-sind-deepfakes-warnzeichen-erkennen-und-kibetrug-besser-vermeiden-127505}{\textcolor{Blue}{https:/\allowbreak{}/\allowbreak{}www.verbraucherzentrale-\allowbreak{}niedersachsen.de/\allowbreak{}wissen/\allowbreak{}digitale-\allowbreak{}welt/\allowbreak{}datenschutz/\allowbreak{}was-\allowbreak{}sind-\allowbreak{}deepfakes-\allowbreak{}warnzeichen-\allowbreak{}erkennen-\allowbreak{}und-\allowbreak{}kibetrug-\allowbreak{}besser-\allowbreak{}vermeiden-\allowbreak{}127505}}\par}
+  \item \textbf{Verbraucherzentrale:} \textit{Quishing: Falsche QR-Codes in Mails, Briefen, ÖPNV und Straßenverkehr} (26.11.2026).\par{\raggedright\href{https://www.verbraucherzentrale.de/wissen/digitale-welt/phishingradar/quishing-falsche-qrcodes-in-mails-briefen-oepnv-und-strassenverkehr-98612}{\textcolor{Blue}{https:/\allowbreak{}/\allowbreak{}www.verbraucherzentrale.de/\allowbreak{}wissen/\allowbreak{}digitale-\allowbreak{}welt/\allowbreak{}phishingradar/\allowbreak{}quishing-\allowbreak{}falsche-\allowbreak{}qrcodes-\allowbreak{}in-\allowbreak{}mails-\allowbreak{}briefen-\allowbreak{}oepnv-\allowbreak{}und-\allowbreak{}strassenverkehr-\allowbreak{}98612}}\par}
+  \item \textbf{Verbraucherzentrale:} \textit{Quishing: Gefälschte Briefe mit Logos von Apobank, Volks- und Raiffeisenbank kommen als Einschreiben} (30.11.2026).\par{\raggedright\href{https://www.verbraucherzentrale.de/warnungen/quishing-gefaelschte-briefe-mit-logos-von-apobank-volks-und-raiffeisenbank-kommen-als-einschreiben-127561}{\textcolor{Blue}{https:/\allowbreak{}/\allowbreak{}www.verbraucherzentrale.de/\allowbreak{}warnungen/\allowbreak{}quishing-\allowbreak{}gefaelschte-\allowbreak{}briefe-\allowbreak{}mit-\allowbreak{}logos-\allowbreak{}von-\allowbreak{}apobank-\allowbreak{}volks-\allowbreak{}und-\allowbreak{}raiffeisenbank-\allowbreak{}kommen-\allowbreak{}als-\allowbreak{}einschreiben-\allowbreak{}127561}}\par}
+  \item \textbf{Verbraucherzentrale:} \textit{So richten Sie mit wenigen Klicks eine Datensicherung ein}.\par{\raggedright\href{https://www.verbraucherzentrale.de/wissen/digitale-welt/apps-und-software/so-richten-sie-mit-wenigen-klicks-eine-datensicherung-ein-69763}{\textcolor{Blue}{https:/\allowbreak{}/\allowbreak{}www.verbraucherzentrale.de/\allowbreak{}wissen/\allowbreak{}digitale-\allowbreak{}welt/\allowbreak{}apps-\allowbreak{}und-\allowbreak{}software/\allowbreak{}so-\allowbreak{}richten-\allowbreak{}sie-\allowbreak{}mit-\allowbreak{}wenigen-\allowbreak{}klicks-\allowbreak{}eine-\allowbreak{}datensicherung-\allowbreak{}ein-\allowbreak{}69763}}\par}
+  \item \textbf{Verbraucherzentrale Rheinland-Pfalz und Landeskriminalamt Rheinland-Pfalz:} \textit{Genug Betrug: Verschiedene Betrugsmaschen mit Künstlicher Intelligenz (KI)} (15.7.2026).\par{\raggedright\href{https://www.verbraucherzentrale-rlp.de/pressemitteilungen/genug-betrug-verschiedene-betrugsmaschen-mit-kuenstlicher-intelligenz-ki-124134}{\textcolor{Blue}{https:/\allowbreak{}/\allowbreak{}www.verbraucherzentrale-\allowbreak{}rlp.de/\allowbreak{}pressemitteilungen/\allowbreak{}genug-\allowbreak{}betrug-\allowbreak{}verschiedene-\allowbreak{}betrugsmaschen-\allowbreak{}mit-\allowbreak{}kuenstlicher-\allowbreak{}intelligenz-\allowbreak{}ki-\allowbreak{}124134}}\par}
+  \item \textbf{Verbraucherzentrale:} \textit{Phishing-Radar: Aktuelle Warnungen} (Stand 23.12.2026).\par{\raggedright\href{https://www.verbraucherzentrale.de/wissen/digitale-welt/phishingradar/phishingradar-aktuelle-warnungen-6059}{\textcolor{Blue}{https:/\allowbreak{}/\allowbreak{}www.verbraucherzentrale.de/\allowbreak{}wissen/\allowbreak{}digitale-\allowbreak{}welt/\allowbreak{}phishingradar/\allowbreak{}phishingradar-\allowbreak{}aktuelle-\allowbreak{}warnungen-\allowbreak{}6059}}\par}
+  \item \textbf{Europäische Bankenaufsicht (EBA):} \textit{Finanzieller Betrug im Internet mit Hilfe von KI} (PDF, deutsch).\par{\raggedright\href{https://www.eba.europa.eu/sites/default/files/2026-01/fa63af9a-bafd-4821-baee-48c7c8fb6490/Online\%20financial\%20frauds\%20and\%20scams\%20in\%20an\%20AI\%20world_LI_DE.pdf}{\textcolor{Blue}{https:/\allowbreak{}/\allowbreak{}www.eba.europa.eu/\allowbreak{}sites/\allowbreak{}default/\allowbreak{}files/\allowbreak{}2026-\allowbreak{}01/\allowbreak{}fa63af9a-\allowbreak{}bafd-\allowbreak{}4821-\allowbreak{}baee-\allowbreak{}48c7c8fb6490/\allowbreak{}Online\%20financial\%20frauds\%20and\%20scams\%20in\%20an\%20AI\%20world\_LI\_DE.pdf}}\par}
+\end{itemize}}
+
+\end{document}
