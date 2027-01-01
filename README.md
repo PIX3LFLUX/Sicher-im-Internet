@@ -1,5 +1,7 @@
 # Sicher im Internet – auch wenn die Betrüger jetzt künstliche Intelligenz benutzen
 
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+
 Ein kurzer Leitfaden zum Schutz vor KI-gestütztem Betrug im Internet – für alle, die
 wissen möchten, was wirklich hilft. Elf Seiten, eine Sache pro Seite, kostenlos.
 
@@ -88,9 +90,17 @@ ohne Belehrungen.
 
 ## Lizenz
 
-Noch festzulegen. Vorschlag: **CC BY 4.0** für Text und PDF – damit darf den Leitfaden
-jede und jeder weitergeben und anpassen, solange die Herkunft genannt wird. Widerspruch
-ist willkommen, solange kein Lizenztext im Repository liegt.
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de) – dieses Werk darf kopiert,
+verbreitet und bearbeitet werden, auch kommerziell, solange der Urheber genannt wird. Der
+vollständige Lizenztext steht in [LICENSE](LICENSE).
+
+Wer den Leitfaden weitergibt oder bearbeitet, nennt bitte:
+
+> „Sicher im Internet – auch wenn die Betrüger jetzt künstliche Intelligenz benutzen“,
+> Lizenz CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
+> Quellen: siehe Seite 11 des Leitfadens. Geändert: ja/nein.
+
+Wer etwas ändert, sollte das in der Weitergabe vermerken – die Lizenz verlangt es.
 
 ## Haftungsausschluss
 
